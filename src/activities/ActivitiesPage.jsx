@@ -10,9 +10,9 @@ export default function ActivitiesPage() {
       {error && <p style={{ color: "red" }}>{error}</p>}
       <ul>
         {activities &&
-          activities.map((activitiy) => (
-            <li key={activitiy.id}>
-              <strong>{activitiy.name}</strong> : {activitiy.description}
+          activities.map((activity) => (
+            <li key={activity.id}>
+              <strong>{activity.name}</strong> : {activity.description}
             </li>
           ))}
       </ul>
