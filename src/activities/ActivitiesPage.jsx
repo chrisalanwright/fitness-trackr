@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useQuery } from "../api/useQuery";
 import { useAuth } from "../auth/AuthContext";
 import { useMutation } from "../api/useMutation";
@@ -14,6 +15,21 @@ export default function ActivitiesPage() {
 
   const handleDelete = (id) => {
     deleteActivity(id);
+  };
+
+  const {
+    mutate: addActivity,
+    error: addError,
+    loading: addLoading,
+  } = useMutation("POST", "/activities", ["activities"]);
+  const [name, setName] = useState("");
+  const [description, setDescription] = useState("");
+
+  const handleAddActivity = (e) => {
+    e.preventDefault();
+    addActivity({ name, description });
+    setName("");
+    setDescription("");
   };
 
   return (
@@ -38,7 +54,27 @@ export default function ActivitiesPage() {
             </li>
           ))}
       </ul>
-      {token && <form>{}</form>}
+      {token && (
+        <form onSubmit={handleAddActivity}>
+          <h2>Add Activity</h2>
+          <input
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="Name"
+            required
+          />
+          <input
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            placeholder="Description"
+            required
+          />
+          <button type="submit" disabled={addLoading}>
+            Add
+          </button>
+          {addError && <p style={{ color: "red" }}>{addError}</p>}
+        </form>
+      )}
     </>
   );
 }
