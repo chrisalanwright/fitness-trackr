@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { useQuery } from "../api/useQuery";
+import useQuery from "../api/useQuery";
 import { useAuth } from "../auth/AuthContext";
-import { useMutation } from "../api/useMutation";
+import useMutation from "../api/useMutation";
 
 export default function ActivitiesPage() {
   const { data: activities, loading, error } = useQuery("/activities");
@@ -11,10 +11,10 @@ export default function ActivitiesPage() {
     mutate: deleteActivity,
     error: deleteError,
     loading: deleteLoading,
-  } = useMutation();
+  } = useMutation("DELETE", "/activities", ["activities"]);
 
   const handleDelete = (id) => {
-    deleteActivity(id);
+    deleteActivity(null, `/activities/${id}`);
   };
 
   const {
